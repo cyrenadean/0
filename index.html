@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Applied Mathematics, BYU</title>
+<meta name="description" content="Applied and Computational Mathematics student at Brigham Young University. Numerical methods, optimization, and data science projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F9; --ink:#0F1B2D; --muted:#4F5E73; --rule:#C9D1DC;
+  --navy:#002E5D; --accent:#0B7A75; --trail:0,46,93;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B1624;--ink:#E7EDF5;--muted:#9AA9BD;--rule:#233349;--navy:#8DB6E8;--accent:#4FD1C5;--trail:141,182,232}
+}
+:root[data-theme="dark"]{--bg:#0B1624;--ink:#E7EDF5;--muted:#9AA9BD;--rule:#233349;--navy:#8DB6E8;--accent:#4FD1C5;--trail:141,182,232}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;border-bottom:1px solid var(--rule);overflow:hidden}
+#lorenz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;width:100%;padding-top:48px;padding-bottom:64px}
+h1{font:600 clamp(2.6rem,7vw,5rem)/1.05 var(--serif);margin:0 0 18px;letter-spacing:-.02em}
+.lede{font:500 clamp(1.15rem,2.4vw,1.5rem)/1.45 var(--serif);max-width:30em;margin:0 0 28px;color:var(--navy)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--navy);color:var(--bg);background:var(--navy)}
+.btn.alt{background:transparent;color:var(--navy)}
+.btn:hover{border-color:var(--accent)}
+.hint{position:absolute;right:24px;bottom:12px;font-size:.8rem;color:var(--muted)}
+section{padding:72px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:32px}
+h2{font:600 1.6rem/1.2 var(--serif);margin:0;color:var(--navy)}
+p{margin:0 0 1em;max-width:62ch}
+.proj{padding:22px 0;border-top:1px solid var(--rule)}
+.proj:first-child{border-top:0;padding-top:0}
+.proj h3{font:600 1.3rem/1.3 var(--serif);margin:0 0 6px}
+.proj p{margin-bottom:8px}
+.meta{color:var(--muted);font-size:.95rem}
+.facts{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;margin:0}
+.facts dt{font-weight:600}
+.facts dd{margin:0}
+.job{margin-bottom:22px}
+.job b{display:block}
+ul.tight{margin:6px 0 0;padding-left:20px}
+footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem}
+#theme{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:16px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:12px}.hint{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="lorenz" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <div class="links">
+        <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+      <button id="theme" aria-label="Toggle dark mode">Theme</button>
+    </nav>
+    <div style="height:9vh"></div>
+    <h1>Your Name</h1>
+    <p class="lede">Applied and Computational Mathematics student at BYU. I turn differential equations, optimization, and messy data into working software.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="resume.pdf">Download résumé</a>
+    </div>
+  </div>
+  <span class="hint">Background: the Lorenz system, solved live with RK4</span>
+</header>
+
+<main class="wrap">
+  <section id="about" class="grid">
+    <h2>About</h2>
+    <div>
+      <p>I'm a junior in the ACME (Applied and Computational Mathematics Emphasis) program at Brigham Young University in Provo, Utah. The program pairs rigorous analysis with heavy programming, so I'm used to proving a method converges and then implementing it.</p>
+      <p>I'm looking for [summer 2027 internships / full-time roles] in [data science, quantitative analysis, scientific computing, or machine learning].</p>
+    </div>
+  </section>
+
+  <section id="projects" class="grid">
+    <h2>Projects</h2>
+    <div>
+      <article class="proj">
+        <h3>Finite-difference heat equation solver</h3>
+        <p>Python library solving 1D and 2D diffusion problems with explicit, implicit, and Crank-Nicolson schemes. Includes stability analysis and convergence plots that match the theoretical order.</p>
+        <p class="meta">Python, NumPy, SciPy, Matplotlib &nbsp;|&nbsp; <a href="https://github.com/your-username/heat-solver">Code</a> &nbsp; <a href="#">Write-up</a></p>
+      </article>
+      <article class="proj">
+        <h3>Gradient-based optimization from scratch</h3>
+        <p>Implemented gradient descent, conjugate gradient, and BFGS, then benchmarked them on the Rosenbrock function and a logistic regression problem. BFGS cut iterations by [X]% over plain gradient descent.</p>
+        <p class="meta">Python, NumPy &nbsp;|&nbsp; <a href="https://github.com/your-username/optimization">Code</a></p>
+      </article>
+      <article class="proj">
+        <h3>[Data or ML project name]</h3>
+        <p>One sentence on the problem, one on your method, one on the measurable result (accuracy, runtime, error). Employers skim, so lead with the outcome.</p>
+        <p class="meta">Python, scikit-learn, pandas &nbsp;|&nbsp; <a href="#">Code</a> &nbsp; <a href="#">Live demo</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="grid">
+    <h2>Skills</h2>
+    <dl class="facts">
+      <dt>Languages</dt><dd>Python, C++, SQL, MATLAB, LaTeX</dd>
+      <dt>Libraries</dt><dd>NumPy, SciPy, pandas, Matplotlib, scikit-learn, PyTorch</dd>
+      <dt>Math</dt><dd>Numerical analysis, ODEs and PDEs, linear algebra, optimization, probability and statistics</dd>
+      <dt>Tools</dt><dd>Git, Linux, Jupyter, Docker</dd>
+    </dl>
+  </section>
+
+  <section id="experience" class="grid">
+    <h2>Education and experience</h2>
+    <div>
+      <div class="job">
+        <b>Brigham Young University, B.S. Applied and Computational Mathematics</b>
+        <span class="meta">Expected [April 2028] &nbsp;|&nbsp; GPA [3.xx]</span>
+        <ul class="tight"><li>Coursework: Linear Analysis, Optimization, Differential Equations, Probability and Statistics, Data Structures, Machine Learning</li></ul>
+      </div>
+      <div class="job">
+        <b>[Role], [Organization]</b>
+        <span class="meta">[Dates]</span>
+        <ul class="tight"><li>Start with a verb and end with a number: what you built, and what changed because of it.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="grid">
+    <h2>Contact</h2>
+    <div>
+      <p>The fastest way to reach me is email.</p>
+      <p><a href="mailto:you@byu.edu">you@byu.edu</a><br>
+      <a href="https://github.com/your-username">github.com/your-username</a><br>
+      <a href="https://linkedin.com/in/your-username">linkedin.com/in/your-username</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; <span id="yr"></span> Your Name</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// Theme toggle
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  b.addEventListener('click',function(){
+    var dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+    var s=getComputedStyle(r).getPropertyValue('--trail').trim();rgb=s;
+  });
+})();
+var rgb=getComputedStyle(document.documentElement).getPropertyValue('--trail').trim();
+// Lorenz attractor (RK4)
+(function(){
+  var c=document.getElementById('lorenz'),x=c.getContext('2d'),W,H;
+  var s=10,r=28,b=8/3,dt=0.006;
+  function size(){var d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  function f(p){return[s*(p[1]-p[0]),p[0]*(r-p[2])-p[1],p[0]*p[1]-b*p[2]]}
+  function add(p,k,h){return[p[0]+k[0]*h,p[1]+k[1]*h,p[2]+k[2]*h]}
+  function step(p){
+    var k1=f(p),k2=f(add(p,k1,dt/2)),k3=f(add(p,k2,dt/2)),k4=f(add(p,k3,dt));
+    return[0,1,2].map(function(i){return p[i]+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])});
+  }
+  var trails=[[1,1,1],[1.001,1,1]].map(function(p){return{p:p,pts:[]}});
+  function pos(p){var sc=Math.min(W,H)/55;return[W*0.72+p[0]*sc,H*0.92-p[2]*sc]}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    trails.forEach(function(t,i){
+      for(var n=0;n<6;n++){t.p=step(t.p);t.pts.push(pos(t.p));}
+      if(t.pts.length>900)t.pts.splice(0,t.pts.length-900);
+      x.lineWidth=1.4;
+      for(var j=1;j<t.pts.length;j++){
+        x.strokeStyle=(i?'rgba(11,122,117,':'rgba('+rgb+',')+(j/t.pts.length*0.55)+')';
+        if(i&&matchMedia('(prefers-color-scheme:dark)').matches)x.strokeStyle='rgba(79,209,197,'+(j/t.pts.length*0.55)+')';
+        x.beginPath();x.moveTo(t.pts[j-1][0],t.pts[j-1][1]);x.lineTo(t.pts[j][0],t.pts[j][1]);x.stroke();
+      }
+    });
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    for(var k=0;k<150;k++)draw();
+  }else{
+    (function loop(){draw();requestAnimationFrame(loop)})();
+  }
+})();
+</script>
+</body>
+</html>
